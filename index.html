@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tumbokon | Portfolio</title>
+
+    <meta name="description" content="The classified portfolio of Diana Tumbokon, aspiring Junior Web Developer. Explore projects, technical skills, and contact information.">
+
+    <!-- Windtail CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Googly Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font not so Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#111111',
+                        charcoal: '#1b1b1b',
+                        paper: '#e9e6df',
+                        muted: '#99958d',
+                        blood: '#922b2b',
+                        faded: '#c9c5bd'
+                    },
+
+                    fontFamily: {
+                        typewriter: ['Special Elite', 'cursive'],
+                        mono: ['DM Mono', 'monospace'],
+                        serif: ['Libre Baskerville', 'serif'],
+                        sans: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #111111;
+            color: #e9e6df;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* tasteture overlay */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.045;
+
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+        }
+
+        /* pritty scrollbar */
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #922b2b;
+        }
+
+        /* Background ground */
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+            background-size: 40px 40px;
+        }
+
+        /* you want me poster */
+
+        .wanted-poster {
+            background: #e9e6df;
+            color: #111;
+            position: relative;
+            box-shadow: 10px 10px 0 rgba(146,43,43,.35);
+            transform: rotate(-1deg);
+            transition: transform .4s ease;
+        }
+
+        .wanted-poster:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+        .poster-photo {
+            filter: grayscale(100%) contrast(1.1);
+            transition: filter .4s ease;
+        }
+
+        .wanted-poster:hover .poster-photo {
+            filter: grayscale(100%) contrast(1.3);
+        }
+
+        .stamp {
+            border: 4px solid #922b2b;
+            color: #922b2b;
+            transform: rotate(-12deg);
+            letter-spacing: 4px;
+        }
+
+        /* Wall dividers */
+
+        .red-line {
+            height: 2px;
+            background: linear-gradient(90deg, #922b2b, transparent);
+        }
+
+        /* My cards */
+
+        .evidence-card {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            transition: all .35s ease;
+        }
+
+        .evidence-card:hover {
+            border-color: #922b2b;
+            transform: translateY(-7px);
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+        }
+
+        /* Reveal animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Redacted text */
+
+        .redacted {
+            background: #e9e6df;
+            color: #e9e6df;
+            padding: 0 4px;
+            cursor: help;
+            transition: all .3s ease;
+        }
+
+        .redacted:hover {
+            background: transparent;
+            color: #922b2b;
+        }
+
+        /* Navigation map */
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            height: 1px;
+            width: 0;
+            background: #922b2b;
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Buttons */
+
+        .noir-button {
+            border: 1px solid #922b2b;
+            transition: all .3s ease;
+        }
+
+        .noir-button:hover {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* TINY food menu */
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.show {
+            display: flex;
+        }
+
+        /* Back to top */
+
+        #back-to-top {
+            opacity: 0;
+            pointer-events: none;
+            transition: all .3s ease;
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Typewriter cursor */
+
+        .cursor::after {
+            content: "_";
+            color: #922b2b;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wanted-poster {
+                transform: rotate(0deg);
+            }
+        }
+
+        .skill-tag {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,.12);
+            padding: 9px 13px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: #c9c5bd;
+            transition: all .3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: #922b2b;
+            color: #fff;
+            background: rgba(146,43,43,.12);
+        }
+
+
+
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            height: 20px;
+        }
+
+        .nav-link span {
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-default {
+            transform: translateY(0);
+        }
+
+        .nav-hover {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            color: #922b2b;
+        }
+
+        .nav-link:hover .nav-default {
+            transform: translateY(-100%);
+        }
+
+        .nav-link:hover .nav-hover {
+            transform: translateY(-100%);
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+
+    <!-- PRIVACY ACCESS NOTICE -->
+
+    <div id="privacy-notice"
+        class="fixed inset-0 z-[100] bg-ink flex items-center justify-center px-5 py-8 overflow-y-auto">
+
+        <!-- BACKGROUND GRID -->
+        <div class="absolute inset-0 opacity-[0.04]"
+            style="background-image: linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px); background-size: 40px 40px;">
+        </div>
+
+        <!-- NOTICE CARD -->
+        <div class="relative w-full max-w-lg border border-white/15 bg-[#151515] p-5 sm:p-7 shadow-2xl my-auto">
+
+            <!-- HEADER -->
+            <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-5">
+
+                <span class="font-mono text-[10px] tracking-[.25em] text-blood">
+                    /// CLASSIFIED DOCUMENT
+                </span>
+
+                <span class="font-mono text-[9px] text-muted">
+                    NOTICE NO. 001
+                </span>
+
+            </div>
+
+            <!-- CLASSIFICATION STAMP -->
+            <div class="flex justify-center mb-5">
+
+                <div class="border-2 border-blood/70 text-blood/80 px-4 py-1.5 rotate-[-4deg] font-mono text-xs tracking-[.3em]">
+                    RESTRICTED
+                </div>
+
+            </div>
+
+            <!-- TITLE -->
+            <div class="text-center mb-6">
+
+                <p class="font-mono text-[9px] text-muted tracking-[.3em] mb-2">
+                    PORTFOLIO ACCESS PROTOCOL
+                </p>
+
+                <h1 class="font-serif text-2xl sm:text-3xl text-paper">
+                    Privacy Notice
+                </h1>
+
+                <p class="font-mono text-[9px] text-blood tracking-widest mt-2">
+                    PLEASE READ BEFORE PROCEEDING
+                </p>
+
+            </div>
+
+            <!-- NOTICE CONTENT -->
+            <div class="space-y-4 text-sm text-muted leading-relaxed">
+
+                <div class="border-l-2 border-blood pl-3">
+
+                    <h2 class="font-typewriter text-paper text-base mb-1">
+                        01 / Personal Information
+                    </h2>
+
+                    <p>
+                        This portfolio displays selected academic projects,
+                        skills, and professional contact information.
+                        Sensitive personal details are not intended for public access.
+                    </p>
+
+                </div>
+
+                <div class="border-l-2 border-white/20 pl-3">
+
+                    <h2 class="font-typewriter text-paper text-sm mb-1">
+                        02 / Respect & Usage
+                    </h2>
+
+                    <p>
+                        Please respect the portfolio owner's privacy.
+                        Do not misuse, reproduce, or redistribute personal
+                        information without permission.
+                    </p>
+
+                </div>
+
+                <div class="border-l-2 border-white/20 pl-3">
+
+                    <h2 class="font-typewriter text-paper text-sm mb-1">
+                        03 / External Links
+                    </h2>
+
+                    <p>
+                        External websites and platforms are governed
+                        by their own privacy policies.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="border-t border-white/10 mt-6 pt-4">
+
+                <p class="font-mono text-[9px] text-muted/60 text-center tracking-widest mb-4">
+                    ACKNOWLEDGMENT REQUIRED FOR ACCESS
+                </p>
+
+                <button onclick="enterPortfolio()"
+                    class="w-full bg-blood border border-blood py-3 font-mono text-[10px] tracking-[.2em] uppercase text-white hover:bg-transparent hover:text-blood transition duration-300">
+
+                    <i class="fa-solid fa-folder-open mr-2"></i>
+                    Acknowledge & Enter
+
+                </button>
+
+                <p class="font-mono text-[9px] text-muted/40 text-center mt-4">
+                    PERSONAL PORTFOLIO // ACCESS RECORD
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- NAVIGATION -->
+
+    <header class="fixed top-0 left-0 w-full z-40 bg-ink/95 backdrop-blur-md border-b border-white/10">
+
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+            <a href="#home" class="font-typewriter text-xl tracking-wider">
+                D.T. <span class="text-blood">/</span> FILE 101
+            </a>
+
+            <!-- Desktop navigation -->
+
+            <div class="hidden md:flex items-center gap-9 font-mono text-xs tracking-widest uppercase text-muted">
+
+                <a href="#about" class="nav-link hover:text-paper">
+                    <span class="nav-default">CASE FILE</span>
+                    <span class="nav-hover">ABOUT ME</span>
+                </a>
+
+                <a href="#projects" class="nav-link hover:text-paper">
+                    <span class="nav-default">EVIDENCE</span>
+                    <span class="nav-hover">PROJECTS</span>
+                </a>
+
+                <a href="#skills" class="nav-link hover:text-paper">
+                    <span class="nav-default">TOOLKIT</span>
+                    <span class="nav-hover">SKILLS</span>
+                </a>
+
+                <a href="#contact" class="nav-link hover:text-paper">
+                    <span class="nav-default">CONTACT</span>
+                    <span class="nav-hover">SAY HI</span>
+                </a>
+
+            </div>
+
+            <!-- Mobile menu button -->
+
+            <button id="menu-button" class="md:hidden text-xl" aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+
+        <!-- Mobile navigation -->
+
+        <div id="mobile-menu" class="hidden flex-col gap-5 px-6 pb-6 font-mono text-xs uppercase tracking-widest text-muted md:hidden">
+
+            <a href="#about">Case File</a>
+            <a href="#projects">Evidence</a>
+            <a href="#skills">Toolkit</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- HERO SECTION -->
+
+    <section id="home" class="min-h-screen grid-bg flex items-center pt-24 pb-12 px-6">
+
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-10 items-center">
+
+            <!-- Left content -->
+
+            <div class="reveal">
+
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-2 h-2 bg-blood rounded-full animate-pulse"></span>
+                    <p class="font-mono text-xs tracking-[.3em] text-muted uppercase">
+                        Confidential Personnel Record
+                    </p>
+                </div>
+
+                <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                    CASE FILE NO. 101
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-4">
+                    WANTED<br>
+                    <span class="text-blood italic">FOR</span><br>
+                    BUILDING THINGS.
+                </h1>
+
+                <div class="red-line w-24 mb-5"></div>
+
+                <p class="font-mono text-xs text-muted tracking-widest uppercase mb-2">
+                    Subject identified as:
+                </p>
+
+                <h2 class="font-typewriter text-2xl sm:text-3xl mb-3">
+                    Diana Tumbokon
+                </h2>
+
+                <p class="text-muted text-s2 leading-relaxed max-w-lg mb-5">
+                    Aspiring Junior Web Developer with an interest in frontend development, backend programming, and database management. Building functional, user-focused digital experiences through practical web development projects.
+                </p>
+
+
+                <div class="flex flex-wrap gap-3">
+
+                    <a href="https://www.linkedin.com/in/diana-t-83369b44a/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="border border-white/20 px-6 py-3 font-mono text-xs tracking-widest uppercase hover:border-white transition">
+                        <i class="fa-brands fa-linkedin mr-2"></i>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/DAT-scholar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="border border-white/20 px-6 py-3 font-mono text-xs tracking-widest uppercase hover:border-white transition">
+                        <i class="fa-brands fa-github mr-2"></i>
+                        GitHub
+                    </a>
+
+                    <!-- VIEW doc BUTTON -->
+                    <button
+                        id="openResume"
+                        type="button"
+                        class="bg-blood border border-blood px-6 py-3 font-mono text-xs tracking-widest uppercase text-white hover:bg-transparent transition">
+                        <i class="fa-solid fa-folder-open mr-2"></i>
+                        View Documents
+                    </button>
+
+                </div>
+
+
+                <!-- Personnel details -->
+
+                <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/10 pt-5">
+
+                    <div>
+                        <p class="font-mono text-sm text-muted mb-1">LOCATION</p>
+                        <p class="text-s">Philippines</p>
+                    </div>
+
+                    <div>
+                        <p class="font-mono text-sm text-muted mb-1">OCCUPATION</p>
+                        <p class="text-s">CS Student</p>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1">
+                        <p class="font-mono text-sm text-muted mb-1">CASE STATUS</p>
+                        <p class="text-s text-blood">Open to Opportunities</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Right wanted poster -->
+
+            <div class="reveal flex justify-center lg:justify-end">
+
+                <div class="wanted-poster w-full max-w-[380px] p-5">
+
+                    <div class="border-2 border-black p-3">
+
+                        <div class="text-center border-b-2 border-black pb-2 mb-3">
+
+                            <p class="font-mono text-[12px] tracking-[.3em]">
+                                CLASSIFIED PERSONNEL RECORD
+                            </p>
+
+                            <h2 class="font-typewriter text-4xl sm:text-5xl font-bold mt-2 tracking-wider">
+                                WANTED
+                            </h2>
+
+                            <p class="font-mono text-[12px] tracking-[.25em] mt-1">
+                                DEVELOPER DIVISION
+                            </p>
+
+                        </div>
+
+                        <!-- NOT my own photo -->
+
+                        <div class="relative">
+
+                            <img
+                                src="assets/images/profile.jpg"
+                                alt="Vintage ID portrait of Diana Tumbokon"
+                                class="poster-photo block mx-auto w-50 h-48 object-cover object-center bg-gray-400"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+
+                            <div class="hidden h-48 bg-gray-300 text-gray-600 flex-col items-center justify-center gap-3">
+
+                                <i class="fa-solid fa-user text-5xl"></i>
+
+                                <p class="font-mono text-xs">
+                                    INSERT ID PHOTO
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                        <div class="text-center mt-6">
+
+                            <h3 class="font-typewriter text-2xl font-bold">
+                                DIANA TUMBOKON
+                            </h3>
+
+                            <p class="font-mono text-[12px] tracking-widest mt-1">
+                                JUNIOR WEB DEVELOPER
+                            </p>
+
+                        </div>
+
+                        <div class="border-t-2 border-black mt-4 pt-3">
+
+                            <p class="font-mono text-[12px] uppercase tracking-widest mb-2">
+                                Known Charges
+                            </p>
+
+                            <ul class="font-serif text-[12px] space-y-1">
+
+                                <li>— Building web applications</li>
+                                <li>— Working with databases</li>
+                                <li>— Automating workflows</li>
+                                <li>— Solving technical problems</li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="border-t-2 border-black mt-4 pt-2 flex justify-between items-center">
+
+                            <p class="font-mono text-[11px] tracking-wider">
+                                STATUS: ACTIVE
+                            </p>
+
+                            <p class="font-mono text-[11px] tracking-wider">
+                                ID: 101-DEV
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- DOCUMENTS MODAL -->
+    <dialog id="resumeModal"
+        class="bg-[#111] text-[#e9e6df] border border-white/20
+            p-0 w-[95%] max-w-5xl max-h-[95vh]">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center p-4 border-b border-white/10">
+
+            <div>
+                <p class="font-mono text-[10px] text-blood tracking-widest">
+                    CLASSIFIED DOCUMENTS / ARCHIVE 001
+                </p>
+                <h3 class="font-typewriter text-sm mt-1">
+                    Professional Documents
+                </h3>
+            </div>
+
+            <button id="closeResume"
+                type="button"
+                aria-label="Close documents"
+                class="text-muted hover:text-blood transition text-xl px-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <!-- DOCUMENT TABS -->
+        <div class="flex gap-3 p-4 border-b border-white/10">
+
+            <button
+                type="button"
+                class="document-tab bg-blood text-white border border-blood px-4 py-2 font-mono text-[10px] tracking-widest uppercase"
+                data-file="assets/documents/Diana_Tumbokon_Resume.pdf"
+                data-name="Resume">
+
+                <i class="fa-solid fa-file-pdf mr-2"></i>
+                Resume
+
+            </button>
+
+            <button
+                type="button"
+                class="document-tab border border-white/20 text-muted px-4 py-2 font-mono text-[10px] tracking-widest uppercase hover:border-blood hover:text-white transition"
+                data-file="assets/documents/Diana_Tumbokon_CoverLetter.pdf"
+                data-name="Cover Letter">
+
+                <i class="fa-solid fa-file-lines mr-2"></i>
+                Cover Letter
+
+            </button>
+
+        </div>
+
+        <!-- PDF VIEWER -->
+        <div class="bg-black p-2">
+
+            <iframe
+                id="documentViewer"
+                src="assets/documents/Diana_Tumbokon_Resume.pdf"
+                title="Resume"
+                class="w-full h-[70vh] bg-white">
+            </iframe>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 border-t border-white/10">
+
+            <span id="documentName"
+                class="font-mono text-[10px] text-muted">
+                RESUME / END OF DOCUMENT
+            </span>
+
+            <a id="downloadDocument"
+                href="assets/documents/Diana_Tumbokon_Resume.pdf"
+                download
+                class="bg-blood border border-blood px-5 py-3
+                    font-mono text-[10px] tracking-widest
+                    uppercase text-white hover:bg-transparent transition">
+
+                <i class="fa-solid fa-download mr-2"></i>
+                Download Document
+
+            </a>
+
+        </div>
+
+    </dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ABOUT / CASE FILE -->
+
+    <section id="about" class="py-16 px-6 bg-charcoal/40 border-y border-white/10">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Section heading -->
+
+            <div class="reveal mb-9">
+
+                <p class="font-mono text-xs tracking-[.3em] text-blood mb-2">
+                    SECTION 01 / PERSONNEL RECORD
+                </p>
+
+                <h2 class="font-serif text-3xl sm:text-4xl">
+                    The Case File.
+                </h2>
+
+                <p class="font-mono text-[12px] text-muted mt-2">
+                    DOCUMENT CLASSIFICATION: PUBLIC
+                </p>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10">
+
+                <!-- About text -->
+
+                <div class="reveal">
+
+                    <div class="border-l-2 border-blood pl-5 mb-7">
+
+                        <p class="font-typewriter text-xl mb-3">
+                            Subject Background
+                        </p>
+
+                        <p class="text-muted text-s leading-relaxed">
+                            A Bachelor of Science in Computer Science student
+                            at Filamer Christian University Inc., currently developing
+                            skills in web development and software engineering.
+                        </p>
+
+                        <p class="text-muted text-s leading-relaxed mt-3">
+                            Interested in creating practical and user-friendly
+                            applications, exploring new technologies, and
+                            understanding how different systems work together.
+                        </p>
+
+                        <p class="text-muted text-s leading-relaxed mt-3">
+                            Academic projects have provided opportunities to
+                            work with frontend interfaces, backend logic,
+                            databases, and workflow automation.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Current objective -->
+
+                    <div class="mt-7">
+
+                        <p class="font-mono text-[12px] tracking-widest text-muted mb-2">
+                            CURRENT OBJECTIVE
+                        </p>
+
+                        <p class="font-serif text-lg leading-relaxed">
+                            To pursue an entry-level Junior Web Developer
+                            position and continue growing toward full-stack
+                            development.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Case details -->
+
+                <div class="reveal">
+
+                    <div class="border border-white/10 p-5">
+
+                        <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
+
+                            <h3 class="font-typewriter text-lg">
+                                Subject Information
+                            </h3>
+
+                            <span class="text-blood font-mono text-s">
+                                101-A
+                            </span>
+
+                        </div>
+
+
+                        <div class="space-y-4 font-mono text-[14px]">
+
+                            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+                                <span class="text-muted">FULL NAME</span>
+                                <span class="text-right">Diana A. Tumbokon</span>
+                            </div>
+
+                            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+                                <span class="text-muted">EDUCATION</span>
+                                <span class="text-right">BS Computer Science</span>
+                            </div>
+
+                            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+                                <span class="text-muted">INSTITUTION</span>
+                                <span class="text-right">Filamer Christian University Inc.</span>
+                            </div>
+
+                            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+                                <span class="text-muted">SPECIALIZATION</span>
+                                <span class="text-right">Web Development</span>
+                            </div>
+
+                            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+                                <span class="text-muted">EXPERIENCE</span>
+                                <span class="text-right">Academic Projects</span>
+                            </div>
+
+                            <div class="flex justify-between gap-4">
+                                <span class="text-muted">CLASSIFICATION</span>
+                                <span class="text-blood text-right">Aspiring Developer</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Investigator's note -->
+
+                    <div class="mt-5 flex items-start gap-3">
+
+                        <i class="fa-solid fa-file-shield text-blood text-xl mt-1"></i>
+
+                        <div>
+
+                            <p class="font-typewriter text-base mb-1">
+                                Investigator's Note
+                            </p>
+
+                            <p class="text-s text-muted leading-relaxed">
+                                Subject is continuously expanding technical
+                                knowledge through independent learning and
+                                practical development projects.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- PROJECTS / EVIDENCE -->
+
+    <section id="projects" class="py-16 px-6">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- SECTION HEADER -->
+            <div class="reveal mb-10 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs tracking-[.3em] text-blood mb-3">
+                        SECTION 02 / COLLECTED EVIDENCE
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        The Evidence Locker.
+                    </h2>
+                </div>
+
+                <p class="font-mono text-xs text-muted">
+                    03 AVAILABLE / 01 RESTRICTED
+                </p>
+
+            </div>
+
+
+            <!-- PROJECT GRID -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+
+                <!-- PROJECT 001: KCB INVENTRA -->
+                <article class="evidence-card reveal p-5 flex flex-col">
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-blood tracking-widest">
+                            EVIDENCE / 001
+                        </span>
+                        <i class="fa-solid fa-box-archive text-muted"></i>
+                    </div>
+
+                    <div class="bg-black h-36 flex items-center justify-center mb-5 border border-white/10">
+                        <i class="fa-solid fa-cart-shopping text-5xl text-muted"></i>
+                    </div>
+
+                    <h3 class="font-typewriter text-xl mb-2">
+                        KCD Inventra
+                    </h3>
+
+                    <p class="text-sm text-muted leading-relaxed mb-5">
+                        A web-based e-commerce and inventory management
+                        system for product management, shopping carts,
+                        customer orders, and inventory operations.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">Python</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">Django</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">MySQL</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">JavaScript</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">Tailwind CSS</span>
+                    </div>
+
+                    <div class="mt-auto pt-4 border-t border-white/10">
+                        <p class="font-mono text-[11px] text-muted mb-3">
+                            STATUS: <span class="text-green-500">AVAILABLE</span>
+                        </p>
+
+                        <a href="projects.html#inventra"
+                        class="font-mono text-xs text-blood hover:text-paper transition-colors">
+                            VIEW CASE FILE →
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 002: SETSUNAI CAFE -->
+                <article class="evidence-card reveal p-5 flex flex-col">
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-blood tracking-widest">
+                            EVIDENCE / 002
+                        </span>
+                        <i class="fa-solid fa-mug-hot text-muted"></i>
+                    </div>
+
+                    <div class="bg-black h-36 flex items-center justify-center mb-5 border border-white/10">
+                        <i class="fa-solid fa-store text-5xl text-muted"></i>
+                    </div>
+
+                    <h3 class="font-typewriter text-xl mb-2">
+                        Setsunai Cafe
+                    </h3>
+
+                    <p class="text-sm text-muted leading-relaxed mb-5">
+                        An interactive online shop website developed
+                        to demonstrate frontend development, website
+                        layout design, and basic interactive features.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">HTML</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">CSS</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">JavaScript</span>
+                    </div>
+
+                    <div class="mt-auto pt-4 border-t border-white/10">
+                        <p class="font-mono text-[11px] text-muted mb-3">
+                            STATUS: <span class="text-green-500">AVAILABLE</span>
+                        </p>
+
+                        <a href="projects.html#setsunai"
+                        class="font-mono text-xs text-blood hover:text-paper transition-colors">
+                            VIEW CASE FILE →
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 003: EMPLOYEE KUDOS -->
+                <article class="evidence-card reveal p-5 flex flex-col">
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-mono text-xs text-blood tracking-widest">
+                            EVIDENCE / 003
+                        </span>
+                        <i class="fa-solid fa-envelope-open-text text-muted"></i>
+                    </div>
+
+                    <div class="bg-black h-36 flex items-center justify-center mb-5 border border-white/10">
+                        <i class="fa-solid fa-award text-5xl text-muted"></i>
+                    </div>
+
+                    <h3 class="font-typewriter text-xl mb-2">
+                        Employee Kudos
+                    </h3>
+
+                    <p class="text-sm text-muted leading-relaxed mb-5">
+                        An automated staff recognition information
+                        system that uses connected services to process
+                        recognition information and facilitate email delivery.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">n8n</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">Google Sheets</span>
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">Gmail</span>
+                    </div>
+
+                    <div class="mt-auto pt-4 border-t border-white/10">
+                        <p class="font-mono text-[11px] text-muted mb-3">
+                            STATUS: <span class="text-green-500">AVAILABLE</span>
+                        </p>
+
+                        <a href="projects.html#kudos"
+                        class="font-mono text-xs text-blood hover:text-paper transition-colors">
+                            VIEW CASE FILE →
+                        </a>
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROJECT 004: RESTRICTED CAPSTONE -->
+                <article id="studyquest-card"
+                    class="evidence-card reveal p-5 flex flex-col relative overflow-hidden border border-blood/30 bg-black/40">
+
+                    <!-- CLASSIFIED STRIPES -->
+                    <div class="absolute inset-0 pointer-events-none opacity-[0.05]"
+                        style="background-image: repeating-linear-gradient(135deg, #ffffff 0px, #ffffff 1px, transparent 1px, transparent 9px);">
+                    </div>
+
+                    <!-- HEADER -->
+                    <div class="relative flex justify-between items-center mb-6">
+
+                        <span class="font-mono text-xs text-blood tracking-widest">
+                            CASE FILE / 004
+                        </span>
+
+                        <i class="fa-solid fa-lock text-blood"></i>
+
+                    </div>
+
+                    <!-- RESTRICTED PREVIEW -->
+                    <div class="relative bg-[#090909] min-h-36 flex flex-col items-center justify-center mb-5 border border-blood/30">
+
+                        <i class="fa-solid fa-file-shield text-4xl text-blood/70 mb-3"></i>
+
+                        <span class="font-mono text-[10px] tracking-[.25em] text-blood">
+                            ACCESS RESTRICTED
+                        </span>
+
+                        <span class="font-mono text-[9px] tracking-widest text-muted/50 mt-2">
+                            CLASSIFIED PROJECT RECORD
+                        </span>
+
+
+                    </div>
+
+                    <!-- REDACTED PROJECT TITLE -->
+                    <div class="relative mb-3">
+
+                        <p class="font-mono text-[9px] text-muted tracking-widest mb-2">
+                            PROJECT DESIGNATION
+                        </p>
+
+                        <h3 class="font-typewriter text-xl mb-2 text-muted">
+                            <span class="redacted">PROJECT CODENAME</span>
+                        </h3>
+
+                        <p class="font-mono text-[9px] text-blood tracking-widest">
+                            OFFICIAL TITLE: [REDACTED]
+                        </p>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <p class="relative text-sm text-muted/70 leading-relaxed mb-5">
+                        An ongoing capstone project focused on developing
+                        an AI-powered 3D educational game generator using
+                        student-provided PDF learning materials.
+                    </p>
+
+                    <!-- TECHNOLOGIES -->
+                    <div class="relative flex flex-wrap gap-2 mb-6 opacity-50">
+
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">
+                            Python
+                        </span>
+
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">
+                            AI
+                        </span>
+
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">
+                            Godot
+                        </span>
+
+                        <span class="text-[12px] font-mono border border-white/10 px-2 py-1">
+                            PDF Processing
+                        </span>
+
+                    </div>
+
+                    <!-- STATUS -->
+                    <div class="relative mt-auto pt-4 border-t border-blood/20">
+
+                        <p class="font-mono text-[11px] text-blood mb-3 tracking-widest">
+                            STATUS: UNDER DEVELOPMENT
+                        </p>
+
+                        <a href="projects.html#wip"
+                            class="font-mono text-xs text-muted hover:text-blood transition-colors">
+                            VIEW CLASSIFIED RECORD
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- GALLERY LINK -->
+            <div class="mt-10 text-center reveal">
+
+                <p class="font-mono text-xs text-muted mb-5">
+                    ACCESS THE COMPLETE PROJECT RECORDS
+                </p>
+
+                <a href="projects.html"
+                class="noir-button inline-block px-8 py-3 font-mono text-xs tracking-widest uppercase">
+
+                    <i class="fa-solid fa-folder-open mr-2"></i>
+                    View Complete Projects Gallery
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- SKILLS / TOOLKIT -->
+
+    <section id="skills" class="py-28 px-6 bg-charcoal/40 border-y border-white/10">
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="reveal mb-16">
+
+                <p class="font-mono text-xs tracking-[.3em] text-blood mb-4">
+                    SECTION 03 / SUBJECT CAPABILITIES
+                </p>
+
+                <h2 class="font-serif text-4xl sm:text-5xl">
+                    The Detective's Toolkit.
+                </h2>
+
+                <p class="font-mono text-sm text-muted mt-4">
+                    TOOLS AND SKILLS IDENTIFIED DURING INVESTIGATION
+                </p>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+
+                <!-- TECHNICAL SKILLS -->
+
+                <div class="reveal border border-white/10 p-8">
+
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fa-solid fa-code text-blood text-2xl"></i>
+                        <h3 class="font-typewriter text-2xl">
+                            Technical Skills
+                        </h3>
+                    </div>
+
+                    <div class="space-y-7">
+
+                        <!-- LANGUAGES -->
+                        <div>
+                            <p class="font-mono text-sm text-muted mb-3">
+                                LANGUAGES
+                            </p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">Python <span class="text-blood">/ Working</span></span>
+                                <span class="skill-tag">JavaScript <span class="text-blood">/ Working</span></span>
+                                <span class="skill-tag">HTML <span class="text-blood">/ Working</span></span>
+                                <span class="skill-tag">CSS <span class="text-blood">/ Working</span></span>
+                                <span class="skill-tag">SQL <span class="text-blood">/ Working</span></span>
+                            </div>
+                        </div>
+
+                        <!-- FRAMEWORKS -->
+                        <div>
+                            <p class="font-mono text-sm text-muted mb-3">
+                                FRAMEWORKS
+                            </p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">Django <span class="text-blood">/ Basic</span></span>
+                                <span class="skill-tag">Tailwind CSS <span class="text-blood">/ Working</span></span>
+                            </div>
+                        </div>
+
+                        <!-- DATABASES -->
+                        <div>
+                            <p class="font-mono text-sm text-muted mb-3">
+                                DATABASES
+                            </p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">MySQL <span class="text-blood">/ Working</span></span>
+                                <span class="skill-tag">PostgreSQL <span class="text-blood">/ Working</span></span>
+                            </div>
+                        </div>
+
+                        <!-- TOOLS -->
+                        <div>
+                            <p class="font-mono text-sm text-muted mb-3">
+                                TOOLS & PLATFORMS
+                            </p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">Git <span class="text-blood">/ Basic</span></span>
+                                <span class="skill-tag">GitHub <span class="text-blood">/ Basic</span></span>
+                                <span class="skill-tag">VS Code <span class="text-blood">/ Basic</span></span>
+                                <span class="skill-tag">n8n <span class="text-blood">/ Basic</span></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Soft skills -->
+
+                <div class="reveal border border-white/10 p-8">
+
+                    <div class="flex items-center gap-4 mb-8">
+
+                        <i class="fa-solid fa-fingerprint text-blood text-2xl"></i>
+
+                        <h3 class="font-typewriter text-2xl">
+                            Soft Skills
+                        </h3>
+
+                    </div>
+
+
+                    <div class="space-y-6">
+
+                        <div class="flex items-start gap-4">
+
+                            <span class="text-blood font-mono">01</span>
+
+                            <div>
+                                <h4 class="font-serif text-lg mb-2">Problem Solving</h4>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Analyzing issues and finding practical solutions
+                                    during development.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex items-start gap-4">
+
+                            <span class="text-blood font-mono">02</span>
+
+                            <div>
+                                <h4 class="font-serif text-lg mb-2">Adaptability</h4>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Learning unfamiliar tools and technologies
+                                    when project requirements demand it.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex items-start gap-4">
+
+                            <span class="text-blood font-mono">03</span>
+
+                            <div>
+                                <h4 class="font-serif text-lg mb-2">Teamwork</h4>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Collaborating with others to plan and
+                                    develop academic projects.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex items-start gap-4">
+
+                            <span class="text-blood font-mono">04</span>
+
+                            <div>
+                                <h4 class="font-serif text-lg mb-2">Continuous Learning</h4>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Exploring new concepts and improving
+                                    technical knowledge through practice.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="font-mono text-[10px] text-muted mt-5 tracking-wider">
+                    PROFICIENCY KEY:
+                    <span class="text-blood">WORKING</span> /
+                    <span class="text-blood">BASIC</span> /
+                    FAMILIAR
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CERTIFICATES / CREDENTIALS -->
+
+    <section id="certificates" class="py-24 px-6 border-b border-white/10">
+
+        <!-- SECTION HEADER -->
+        <div class="reveal max-w-7xl mx-auto mb-14">
+
+            <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                CASE ARCHIVE / 004
+            </p>
+
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5">
+
+                <div>
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        Certificates of Completion
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3 tracking-wider">
+                        DOCUMENTED LEARNING // CISCO NETWORKING ACADEMY
+                    </p>
+                </div>
+
+                <div class="font-mono text-xs text-muted">
+                    12 RECORDS // 176 TRAINING HOURS
+                </div>
+
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed mt-6 max-w-2xl">
+                A collection of completed courses covering programming,
+                networking, computer hardware, artificial intelligence,
+                data science, IT support, and professional development.
+            </p>
+
+        </div>
+
+
+        <!-- CERTIFICATE GRID -->
+        <div class="reveal max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+
+            <!-- CERTIFICATE 001 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 001
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Getting Started with Cisco Packet Tracer
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Introduction to the Cisco Packet Tracer simulation
+                    environment and its basic tools.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 21, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        2 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-001.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 002 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 002
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Creating Compelling Reports
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Developing communication and reporting skills to
+                    present information effectively.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 21, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        4 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-002.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 003 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 003
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    English for IT 1
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    English language development in an information
+                    technology context, covering professional communication.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 21, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        50 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-003.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 004 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 004
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Computer Hardware Basics
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Fundamentals of computer hardware and the components
+                    of PCs, laptops, and mobile devices.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 22, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-004.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 005 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 005
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    IT Customer Support Basics
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Fundamentals of help desk support, troubleshooting,
+                    and IT environment management.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 22, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        4 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-005.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 006 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 006
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Introduction to Modern AI
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Introduction to practical AI applications, chatbot
+                    prompting, computer vision, and machine translation.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 22, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-006.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 007 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 007
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    English for IT 2
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Further development of English language skills
+                    for communication in IT-related environments.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 22, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        50 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-007.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 008 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 008
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Create Digital Content, Communicate and Collaborate Online
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Digital document creation and the use of collaborative
+                    tools for online and hybrid work environments.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 23, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-008.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 009 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 009
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Python Essentials 1
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Fundamental programming concepts and introductory
+                    coding skills using the Python programming language.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 24, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        30 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-009.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 010 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 010
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Introduction to Data Science
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Exploring data science fundamentals and how data
+                    influences industries and emerging career opportunities.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 24, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-010.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 011 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 011
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Find Insights with AI
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Using AI-powered thematic analysis to turn customer
+                    feedback into actionable insights while considering
+                    output reliability and human oversight.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 24, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-011.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+
+            <!-- CERTIFICATE 012 -->
+            <article class="group flex flex-col h-full border border-white/10 bg-white/[0.02] p-6 hover:border-blood/60 transition duration-300">
+
+                <div class="flex justify-between items-start mb-6">
+                    <span class="font-mono text-[10px] text-muted tracking-widest">
+                        RECORD / 012
+                    </span>
+                    <i class="fa-solid fa-certificate text-blood"></i>
+                </div>
+
+                <h3 class="font-typewriter text-lg mb-3">
+                    Digital Safety and Security Awareness
+                </h3>
+
+                <p class="text-xs text-muted leading-relaxed mb-6">
+                    Essential digital safety practices, personal data
+                    protection, online threat awareness, and digital well-being.
+                </p>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between items-center mt-auto">
+                    <span class="font-mono text-[10px] text-muted">
+                        NOV 24, 2026
+                    </span>
+                    <span class="font-mono text-[10px] text-blood">
+                        6 HOURS
+                    </span>
+                </div>
+
+                <a
+                    href="assets/images/certificates/certificate-012.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-auto mt-5 w-full border border-white/10
+                        px-4 py-3 font-mono text-[10px] tracking-widest
+                        text-muted hover:border-blood hover:text-blood
+                        transition text-center block">
+
+                    <i class="fa-solid fa-file-pdf mr-2"></i>
+                    VIEW CERTIFICATE
+
+                </a>
+
+            </article>
+
+            
+
+
+        </div>
+
+
+
+
+        <!-- ANOTHER FEET-->
+        <div class="reveal max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3">
+
+            <p class="font-mono text-[10px] text-muted tracking-widest">
+                ISSUING ORGANIZATION: CISCO NETWORKING ACADEMY
+            </p>
+
+            <p class="font-mono text-[10px] text-muted tracking-widest">
+                ARCHIVE STATUS: 12 COMPLETED RECORDS
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- I DONT NEED THIS RN BUT SAVING IT FOR FUTURE REF -->
+
+    <dialog id="certificateViewer"
+        class="bg-[#111] text-[#e9e6df] border border-white/20
+            p-0 w-[95%] max-w-4xl max-h-[95vh]">
+
+        <div class="flex justify-between items-center p-4 border-b border-white/10">
+
+            <div>
+                <p class="font-mono text-[10px] text-blood tracking-widest">
+                    VERIFIED CREDENTIAL / PREVIEW
+                </p>
+
+                <h3 id="certificateTitle"
+                    class="font-typewriter text-sm mt-1">
+                    Certificate Preview
+                </h3>
+            </div>
+
+            <button id="closeCertificate"
+                type="button"
+                aria-label="Close certificate viewer"
+                class="text-muted hover:text-blood transition text-xl px-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="p-4 bg-black flex justify-center items-center overflow-auto">
+
+            <img id="certificateImage"
+                src=""
+                alt="Certificate of Completion"
+                class="max-w-full max-h-[75vh] object-contain">
+
+        </div>
+
+        <div class="flex justify-between items-center p-4 border-t border-white/10">
+
+            <span class="font-mono text-[10px] text-muted">
+                CISCO NETWORKING ACADEMY
+            </span>
+
+            <span class="font-mono text-[10px] text-blood">
+                END OF RECORD
+            </span>
+
+        </div>
+
+    </dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- DONT CONTACT ME -->
+
+    <section id="contact" class="py-16 px-6 grid-bg">
+
+        <div class="max-w-5xl mx-auto text-center reveal">
+
+            <p class="font-mono text-xs tracking-[.3em] text-blood mb-3">
+                SECTION 04 / FINAL REPORT
+            </p>
+
+            <h2 class="font-serif text-4xl sm:text-5xl mb-4">
+                The Case Remains<br>
+                <span class="italic text-blood">Open.</span>
+            </h2>
+
+            <p class="text-muted text-s max-w-xl mx-auto leading-relaxed mb-7">
+                Have a project, opportunity, or collaboration in mind?
+                The subject is currently accepting professional inquiries.
+            </p>
+
+
+            <!-- Contact record -->
+
+            <div class="inline-block border border-white/20 p-6 sm:p-8 max-w-xl w-full">
+
+                <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-5">
+
+                    <span class="font-mono text-[12px] text-muted tracking-widest">
+                        CORRESPONDENCE STATUS:
+                    </span>
+
+                    <span class="font-mono text-[12px] text-blood">
+                        OPEN
+                    </span>
+
+                </div>
+
+
+                <p class="font-typewriter text-xl mb-2">
+                    Diana Tumbokon
+                </p>
+
+                <p class="font-mono text-[12px] text-muted tracking-widest mb-5">
+                    ASPIRING JUNIOR WEB DEVELOPER
+                </p>
+
+
+
+                <!-- Social links -->
+
+                <!-- CONTACT DETAILS -->
+
+                <div class="grid sm:grid-cols-2 gap-4">
+
+                    <!-- EMAIL -->
+                    <a href="mailto:ianatumbokon@gmail.com"
+                    class="group flex items-center gap-4 border border-white/10
+                            bg-white/[0.02] p-5 hover:border-blood/60 transition">
+
+                        <i class="fa-solid fa-envelope text-blood text-xl"></i>
+
+                        <div>
+                            <p class="font-mono text-[10px] text-muted tracking-widest mb-1">
+                                EMAIL ADDRESS
+                            </p>
+                            <p class="text-sm group-hover:text-blood transition">
+                                ianatumbokon@gmail.com
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- PHONE -->
+                    <a href="tel:+639397998378"
+                    class="group flex items-center gap-4 border border-white/10
+                            bg-white/[0.02] p-5 hover:border-blood/60 transition">
+
+                        <i class="fa-solid fa-phone text-blood text-xl"></i>
+
+                        <div>
+                            <p class="font-mono text-[10px] text-muted tracking-widest mb-1">
+                                PHONE NUMBER
+                            </p>
+                            <p class="text-sm group-hover:text-blood transition">
+                                +63 939 799 8378
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- LINKEDIN -->
+                    <a href="https://www.linkedin.com/in/diana-t-83369b44a/"
+                    target="_blank" rel="noopener noreferrer"
+                    class="group flex items-center gap-4 border border-white/10
+                            bg-white/[0.02] p-5 hover:border-blood/60 transition">
+
+                        <i class="fa-brands fa-linkedin text-blood text-xl"></i>
+
+                        <div>
+                            <p class="font-mono text-[10px] text-muted tracking-widest mb-1">
+                                LINKEDIN PROFILE
+                            </p>
+                            <p class="text-sm group-hover:text-blood transition">
+                                View LinkedIn
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- GITHUB -->
+                    <a href="https://github.com/DAT-scholar"
+                    target="_blank" rel="noopener noreferrer"
+                    class="group flex items-center gap-4 border border-white/10
+                            bg-white/[0.02] p-5 hover:border-blood/60 transition">
+
+                        <i class="fa-brands fa-github text-blood text-xl"></i>
+
+                        <div>
+                            <p class="font-mono text-[10px] text-muted tracking-widest mb-1">
+                                GITHUB REPOSITORIES
+                            </p>
+                            <p class="text-sm group-hover:text-blood transition">
+                                View GitHub
+                            </p>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <p class="font-mono text-[12px] text-muted mt-7 tracking-widest">
+                END OF RECORD // FILE 101
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- FOOT WITH NO SHOE -->
+
+    <footer class="border-t border-white/10 px-6 py-8">
+
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+
+            <p class="font-typewriter text-lg">
+                D.T. <span class="text-blood">/</span> FILE 101
+            </p>
+
+            <p class="font-mono text-sm text-muted text-center">
+                © <span id="year"></span> DIANA TUMBOKON. ALL RECORDS RESERVED.
+            </p>
+
+            <p class="font-mono text-sm text-muted">
+                CLASSIFIED / DEVELOPER DIVISION
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+
+
+
+
+    <!-- Back to top -->
+
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-7 right-7 z-30 bg-blood text-white w-11 h-11 rounded-sm hover:bg-white hover:text-black transition">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+
+
+
+
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

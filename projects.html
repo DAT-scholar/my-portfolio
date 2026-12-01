@@ -1,0 +1,1391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Archives</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#111111',
+                        charcoal: '#1b1b1b',
+                        paper: '#e9e6df',
+                        muted: '#99958d',
+                        blood: '#922b2b',
+                        faded: '#c9c5bd'
+                    },
+                    fontFamily: {
+                        mono: ['DM Mono', 'monospace'],
+                        serif: ['Libre Baskerville', 'serif'],
+                        typewriter: ['Special Elite', 'cursive'],
+                        sans: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background: #111111;
+            color: #e9e6df;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        ::selection {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* GRAIN OF RICE */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: .035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+        }
+
+        /* BACKGROUND */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* JACK OF CARDS */
+        .evidence-card {
+            background: rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.1);
+            transition: all .3s ease;
+        }
+
+        .evidence-card:hover {
+            border-color: rgba(146,43,43,.7);
+            transform: translateY(-4px);
+        }
+
+        /* BUTTON */
+        .noir-button {
+            border: 1px solid #922b2b;
+            color: #e9e6df;
+            transition: all .3s ease;
+        }
+
+        .noir-button:hover {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* DISTRICT 12  */
+        .red-line {
+            height: 1px;
+            background: linear-gradient(to right, #922b2b, transparent);
+        }
+
+        /* HIDING ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* LOCKED */
+        .locked-panel {
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.025) 0px,
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px,
+                    transparent 12px
+                ),
+                #111111;
+            border: 1px solid rgba(146,43,43,.45);
+        }
+
+        .redacted {
+            background: #922b2b;
+            color: transparent;
+            user-select: none;
+            padding: 0 5px;
+        }
+
+        /* NAVIGATION */
+        .nav-link {
+            transition: color .3s ease;
+        }
+
+        .nav-link:hover {
+            color: #922b2b;
+        }
+
+        /* MOBILE */
+        @media (max-width: 640px) {
+            .project-section {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+
+
+
+        /* Hide scrollbar */
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+
+
+    </style>
+</head>
+
+
+<body class="min-h-screen">
+
+
+
+    <!-- MAIN NAVIGATION -->
+
+    <header class="sticky top-0 z-40 bg-ink/95 backdrop-blur-md border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex justify-between items-center gap-3">
+
+            <!-- LOGO -->
+            <a href="index.html"
+            class="font-mono text-xs sm:text-s tracking-widest text-paper whitespace-nowrap">
+
+                <span class="text-blood">///</span> CASE ARCHIVES
+
+            </a>
+
+            <!-- MAIN LINKS -->
+            <nav class="flex items-center gap-3 sm:gap-8 font-mono text-[9px] sm:text-xs uppercase tracking-widest text-muted">
+
+                <a href="index.html" class="nav-link hover:text-paper transition">
+                    Home
+                </a>
+
+                <a href="#archive" class="nav-link hover:text-paper transition">
+                    Projects
+                </a>
+
+                <a href="#restricted" class="nav-link text-blood hover:text-paper transition">
+                    Restricted
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+
+
+
+
+    <!-- PROJECT QUICK NAVIGATION -->
+
+    <nav class="sticky top-[52px] sm:top-[60px] z-30 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap scrollbar-hide">
+
+            <span class="font-mono text-[11px] text-blood tracking-widest shrink-0">
+                CASE INDEX //
+            </span>
+
+            <a href="#inventra"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-muted hover:text-paper transition shrink-0">
+                001 / Inventra
+            </a>
+
+            <a href="#setsunai"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-muted hover:text-paper transition shrink-0">
+                002 / Setsunai
+            </a>
+
+            <a href="#kudos"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-muted hover:text-paper transition shrink-0">
+                003 / Kudos
+            </a>
+
+            <a href="#wip"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-blood hover:text-paper transition shrink-0">
+                004 / Restricted
+                <i class="fa-solid fa-lock ml-1"></i>
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="grid-bg px-6 py-20 sm:py-24 border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto">
+
+            <p class="font-mono text-xs tracking-[.3em] text-blood mb-5">
+                CLASSIFIED DATABASE / PERSONNEL PORTFOLIO
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+                The Project<br>
+                <span class="text-muted">Archives.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+                A collection of selected development records, academic
+                projects, and technical work. Each file documents a
+                project overview, its technologies, and its intended
+                functionality.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-6 font-mono text-[11px] sm:text-xs text-muted">
+
+                <span>
+                    <i class="fa-solid fa-folder-open text-blood mr-2"></i>
+                    03 OPEN RECORDS
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-lock text-blood mr-2"></i>
+                    01 RESTRICTED FILE
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- PROJECT ARCHIVE -->
+
+    <main id="archive" class="max-w-7xl mx-auto px-6">
+
+
+
+        <!-- PROJECT 001: KCB INVENTRA -->
+
+        <section id="inventra" class="project-section py-20 border-b border-white/10">
+
+            <div class="reveal mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                        CASE FILE / 001
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        KCD Inventra
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3">
+                        E-COMMERCE & INVENTORY MANAGEMENT SYSTEM
+                    </p>
+                </div>
+
+                <span class="font-mono text-xs text-yellow-500">
+                    <i class="fa-solid fa-file-circle-check mr-2"></i>
+                    ARCHIVED ACADEMIC PROJECT
+                </span>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+
+                <!-- VISUAL / PROJECT SCREENSHOTS -->
+                <div class="reveal">
+
+                    <div class="flex flex-col gap-6">
+
+                        <!-- IMAGE 1 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/kcd-inventra-1.jpg"
+                                    alt="KCD Inventra Login Page"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 001-A</span>
+                                <span>USER LOGIN</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- IMAGE 2 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/kcd-inventra-2.jpg"
+                                    alt="KCD Inventra Homepage"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 001-B</span>
+                                <span>HOMEPAGE</span>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="font-mono text-[12px] text-muted/60 mt-4 tracking-widest">
+                        EVIDENCE PHOTOGRAPHS // KCB INVENTRA
+                    </p>
+
+                </div>
+
+
+                <!-- DETAILS -->
+                <div class="reveal space-y-7">
+
+                    <!-- THE PROBLEM -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            The Problem
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Managing product listings, customer orders, and inventory
+                            separately can make business operations difficult to organize.
+                            KCD Inventra was developed as an academic project to explore
+                            how these activities could be managed through a centralized
+                            web-based e-commerce and inventory management system.
+                        </p>
+                    </div>
+
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Project Overview
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            KCD Inventra is a collaborative academic project that
+                            combines product browsing, shopping cart operations,
+                            customer orders, and inventory management within
+                            a single web application.
+                        </p>
+                    </div>
+
+
+                    <!-- CORE FEATURES -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Implemented Features
+                        </h3>
+
+                        <ul class="space-y-2 text-sm text-muted">
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                User registration and login
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Product browsing and management
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Shopping cart and checkout functionality
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Inventory and stock management
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Order management and administrative functions
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- SYSTEM ARCHITECTURE & TECHNOLOGY STACK -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            System Architecture & Tech Stack
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The application uses Django to handle backend operations
+                            and connect the user interface with the MySQL database.
+                            Its frontend is built with HTML, JavaScript, and Tailwind CSS.
+                        </p>
+
+                        <div class="space-y-3 text-sm text-muted">
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">BACKEND</span>
+                                <p>Python · Django — Application logic and request handling</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">DATABASE</span>
+                                <p>MySQL — Storage and management of application records</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">FRONTEND</span>
+                                <p>HTML · JavaScript · Tailwind CSS — Interface structure, interactions, and styling</p>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Python</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Django</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">MySQL</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">JavaScript</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">HTML</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVELOPMENT FOCUS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Development Focus
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Explored the integration of frontend interfaces,
+                            Django-based backend functionality, and relational
+                            database operations in an e-commerce application.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- MY CONTRIBUTIONS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            My Contributions
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Contributed primarily to backend development, with
+                            additional involvement in user interface implementation.
+                            Assisted with coding, debugging, and resolving issues
+                            across different parts of the system as needed during
+                            collaborative development.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- TESTING & RESULTS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Testing & Results
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The project brought together e-commerce and inventory
+                            management functions in a single application. Its
+                            implemented features included user access, product
+                            management, shopping cart operations, and order handling.
+                        </p>
+
+
+                    </div>
+
+
+
+                    <p class="font-mono text-[11px] text-muted">
+                        DEVELOPMENT TYPE: COLLABORATIVE / ARCHIVED ACADEMIC PROJECT
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- PROJECT 002: SETSUNAI CAFE -->
+
+        <section id="setsunai" class="project-section py-20 border-b border-white/10">
+
+            <div class="reveal mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                        CASE FILE / 002
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        Setsunai Cafe
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3">
+                        A COZY, MELANCHOLIC CAFE EXPERIENCE
+                    </p>
+                </div>
+
+                <span class="font-mono text-xs text-yellow-500">
+                    <i class="fa-solid fa-code mr-2"></i>
+                    ACADEMIC FRONTEND PROJECT
+                </span>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+
+                <!-- VISUAL / PROJECT SCREENSHOTS -->
+                <div class="reveal">
+
+                    <div class="flex flex-col gap-6">
+
+                        <!-- IMAGE 1 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/setsunai-cafe-1.png"
+                                    alt="Setsunai Cafe Homepage"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 002-A</span>
+                                <span>HOMEPAGE</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- IMAGE 2 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/setsunai-cafe-2.png"
+                                    alt="Setsunai Cafe Menu Page"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 002-B</span>
+                                <span>PRODUCT MENU</span>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="font-mono text-[12px] text-muted/60 mt-4 tracking-widest">
+                        EVIDENCE PHOTOGRAPHS // SETSUNAI CAFE
+                    </p>
+
+                </div>
+
+
+                <!-- DETAILS -->
+                <div class="reveal space-y-7">
+
+
+                    <!-- THE PROBLEM -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            The Problem
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Online shopping websites need to present products in a
+                            clear and engaging way so visitors can easily browse
+                            available items. Setsunai Cafe was developed to explore
+                            how frontend technologies can be used to create a
+                            visually cohesive and interactive online shop interface.
+                        </p>
+                    </div>
+
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Project Overview
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Setsunai Cafe is an independently developed frontend
+                            online shop website built using HTML, CSS, and JavaScript.
+                            It features a cafe-inspired interface with product
+                            presentation, organized navigation, and basic
+                            client-side interactions.
+                        </p>
+                    </div>
+
+
+                    <!-- IMPLEMENTED FEATURES -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Implemented Features
+                        </h3>
+
+                        <ul class="space-y-2 text-sm text-muted">
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Homepage layout and navigation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Menu and product presentation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                CSS styling and page layout
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                JavaScript-based interactions
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- SYSTEM STRUCTURE & TECHNOLOGY JUSTIFICATION -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Technical Structure & Stack
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The website uses a frontend-only structure, with
+                            HTML defining its content, CSS controlling its
+                            appearance, and JavaScript providing interactive
+                            behavior. These technologies were selected to
+                            build the website without requiring a backend
+                            framework or database.
+                        </p>
+
+                        <div class="space-y-3 text-sm text-muted">
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">STRUCTURE</span>
+                                <p>HTML — Website content and page organization</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">STYLING</span>
+                                <p>CSS — Layout, colors, typography, and visual presentation</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">INTERACTIVITY</span>
+                                <p>JavaScript — Client-side interactions and behavior</p>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">HTML</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">CSS</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">JavaScript</span>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVELOPMENT FOCUS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Development Focus
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Practiced frontend development through website
+                            structuring, visual styling, content presentation,
+                            and implementing basic client-side interactions.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- DESIGN DIRECTION -->
+                    <div class="border-l-2 border-white/20 pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Design Direction
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Inspired by the cozy, nostalgic, and melancholic
+                            atmosphere often found in Studio Ghibli films.
+                            The website's visual direction was developed around
+                            a calm cafe aesthetic, using atmospheric references
+                            to establish its overall mood and presentation.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MY CONTRIBUTIONS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            My Contributions
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Independently developed the website's frontend,
+                            including its HTML structure, CSS styling, and
+                            JavaScript interactions. Also established the
+                            visual direction and implemented the overall
+                            cozy, melancholic cafe aesthetic.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- TESTING & RESULTS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Testing & Results
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            The completed frontend prototype demonstrates
+                            a structured online shop interface with cafe-themed
+                            visual styling, product presentation, and basic
+                            JavaScript interactions. The project provided
+                            practical experience in organizing website content,
+                            implementing layouts, and developing client-side
+                            functionality.
+                        </p>
+
+                        <p class="text-sm text-muted leading-relaxed mt-3">
+                            Evaluation focused on checking the displayed page
+                            layouts, navigation, and implemented interactions
+                            during local development.
+                        </p>
+
+                    </div>
+
+
+
+                    <p class="font-mono text-[11px] text-muted">
+                        DEVELOPMENT TYPE: INDEPENDENT / ACADEMIC FRONTEND PROJECT
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+        <!-- PROJECT 003: EMPLOYEE KUDOS -->
+
+        <section id="kudos" class="project-section py-20 border-b border-white/10">
+
+            <div class="reveal mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                        CASE FILE / 003
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        Employee Kudos
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3">
+                        STAFF RECOGNITION & WORKFLOW AUTOMATION
+                    </p>
+                </div>
+
+                <span class="font-mono text-xs text-yellow-500">
+                    <i class="fa-solid fa-gears mr-2"></i>
+                    WORKFLOW PROTOTYPE
+                </span>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+
+                <!-- VISUAL / PROJECT SCREENSHOTS -->
+                <div class="reveal">
+
+                    <div class="flex flex-col gap-6">
+
+                        <!-- IMAGE 1 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/employee-kudos-1.png"
+                                    alt="Employee Kudos submission form"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 003-A</span>
+                                <span>KUDOS SUBMISSION FORM</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- IMAGE 2 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/employee-kudos-2.png"
+                                    alt="Employee Kudos n8n automation workflow"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 003-B</span>
+                                <span>AUTOMATION WORKFLOW</span>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="font-mono text-[12px] text-muted/60 mt-4 tracking-widest">
+                        EVIDENCE PHOTOGRAPHS // EMPLOYEE KUDOS
+                    </p>
+
+                </div>
+
+
+                <!-- DETAILS -->
+                <div class="reveal space-y-7">
+
+
+                    <!-- THE PROBLEM -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            The Problem
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Staff recognition systems need a reliable way to process
+                            employee appreciation submissions while ensuring that
+                            only authorized individuals can submit recognition and
+                            that the intended recipients are valid employees.
+                            Without proper validation, incorrect or unauthorized
+                            submissions may enter the process.
+                        </p>
+                    </div>
+
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Project Overview
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Employee Kudos is an independently developed staff
+                            recognition information system that combines a custom
+                            HTML submission form with an n8n automation workflow.
+                            It validates submission details using Google Sheets
+                            and sends automated email notifications through Gmail
+                            when validation requirements are not met.
+                        </p>
+                    </div>
+
+
+                    <!-- IMPLEMENTED FEATURES -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Implemented Features
+                        </h3>
+
+                        <ul class="space-y-2 text-sm text-muted">
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Custom HTML kudos submission form
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Sender authorization validation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Recipient verification through Google Sheets
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Email notifications for unauthorized senders
+                                and unrecognized recipients
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Conditional workflow termination after
+                                validation failure
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- SYSTEM ARCHITECTURE & TECHNOLOGY STACK -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            System Architecture & Tech Stack
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The system follows a form-to-workflow architecture.
+                            Submission data from the HTML form is processed through
+                            n8n, which handles validation logic and coordinates
+                            interactions with Google Sheets and Gmail.
+                        </p>
+
+                        <div class="space-y-3 text-sm text-muted">
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    USER INTERFACE
+                                </span>
+                                <p>HTML — Collects employee recognition submissions through a custom form.</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    DATA FORMAT
+                                </span>
+                                <p>JSON — Structures submission information for workflow processing.</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    AUTOMATION
+                                </span>
+                                <p>n8n — Handles workflow execution, conditional logic, and validation steps.</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    DATA SOURCE
+                                </span>
+                                <p>Google Sheets — Provides employee records for sender and recipient verification.</p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    NOTIFICATION SERVICE
+                                </span>
+                                <p>Gmail — Sends automated notifications when submission validation fails.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">HTML</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">JSON</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">n8n</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Google Sheets</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Gmail</span>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVELOPMENT FOCUS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Development Focus
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Practiced workflow automation through conditional
+                            logic, sender authorization, recipient verification,
+                            data handling, and integration between web forms
+                            and external services.
+                        </p>
+
+                    </div>
+
+
+                    <!-- WORKFLOW LOGIC -->
+                    <div class="border-l-2 border-white/20 pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Workflow Logic
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            The workflow checks the sender's authorization and
+                            verifies whether the intended recipient exists in
+                            the employee records. If either validation fails,
+                            n8n triggers a Gmail notification explaining the
+                            issue to the sender and terminates the workflow.
+                            Valid submissions proceed through the subsequent
+                            workflow steps.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MY CONTRIBUTIONS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            My Contributions
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Independently developed the custom HTML submission
+                            form and configured the n8n automation workflow.
+                            Implemented the sender authorization and recipient
+                            verification processes, along with conditional
+                            email notifications using Gmail and employee
+                            records stored in Google Sheets.
+                        </p>
+
+                    </div>
+
+
+                    <!-- TESTING & RESULTS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Testing & Results
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The workflow was designed to handle invalid submissions
+                            through conditional validation and automated email
+                            notifications. Testing should cover sender authorization,
+                            recipient verification, and the workflow's response
+                            to unsuccessful validation.
+                        </p>
+
+
+                    </div>
+
+
+                    <p class="font-mono text-[11px] text-muted">
+                        DEVELOPMENT TYPE: INDEPENDENT / ACADEMIC AUTOMATION PROJECT
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+
+
+        <!-- RESTRICTED PROJECT= -->
+
+        <section id="restricted" class="py-20">
+
+            <div class="reveal mb-10">
+
+                <p class="font-mono text-xs tracking-[.3em] text-blood mb-3">
+                    SECTION 04 / RESTRICTED RECORDS
+                </p>
+
+                <h2 class="font-serif text-3xl sm:text-4xl">
+                    Classified Projects.
+                </h2>
+
+                <p class="text-sm text-muted mt-4 max-w-2xl leading-relaxed">
+                    This record is currently under development.
+                    Some project details remain restricted until
+                    further progress has been made.
+                </p>
+
+            </div>
+
+
+            <!-- STUDYQUEST LOCKED CARD -->
+            <article id="wip"
+                     class="locked-panel reveal relative overflow-hidden">
+
+                <!-- REDACTED BACKGROUND DETAIL -->
+                <div class="absolute inset-0 pointer-events-none opacity-[.06]"
+                     style="background-image: repeating-linear-gradient(135deg, #ffffff 0px, #ffffff 1px, transparent 1px, transparent 12px);">
+                </div>
+
+
+                <div class="relative grid lg:grid-cols-[1fr_1.2fr]">
+
+                    <!-- LOCKED VISUAL -->
+                    <div class="min-h-[280px] lg:min-h-[400px] bg-black/70 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-blood/30 p-8">
+
+                        <div class="w-24 h-24 rounded-full border border-blood/50 flex items-center justify-center mb-6">
+
+                            <i class="fa-solid fa-lock text-4xl text-blood"></i>
+
+                        </div>
+
+                        <p class="font-mono text-xs tracking-[.35em] text-blood mb-3">
+                            ACCESS DENIED
+                        </p>
+
+                        <p class="font-typewriter text-2xl text-muted">
+                            [REDACTED]
+                        </p>
+
+                        <div class="mt-6 border border-blood/50 px-5 py-2 rotate-[-4deg]">
+
+                            <p class="font-mono text-xs tracking-[.3em] text-blood">
+                                WORK IN PROGRESS
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOCKED DEETS -->
+                    <div class="p-7 sm:p-10 flex flex-col justify-center">
+
+                        <div class="flex flex-wrap justify-between items-center gap-3 mb-7">
+
+                            <p class="font-mono text-xs text-blood tracking-widest">
+                                CASE FILE / 004
+                            </p>
+
+                            <span class="font-mono text-[12px] border border-blood/50 text-blood px-3 py-2">
+                                <i class="fa-solid fa-lock mr-2"></i>
+                                RESTRICTED
+                            </span>
+
+                        </div>
+
+
+                       
+
+                        <h3 class="font-serif text-3xl sm:text-4xl text-paper mb-3">
+                            <span class="redacted">PROJECT CODENAME</span>
+                        </h3>
+
+                        <p class="font-mono text-[12px] tracking-widest text-blood uppercase mb-6">
+                            TITLE: [REDACTED] // WORK IN PROGRESS
+                        </p>
+
+
+
+                        <p class="font-mono text-[12px] tracking-widest text-blood mb-5">
+                            CAPSTONE PROJECT / UNDER DEVELOPMENT
+                        </p>
+
+                        <p class="text-sm text-muted leading-relaxed mb-7">
+                            An AI-powered 3D educational game generator
+                            that aims to transform student-provided PDF
+                            learning materials into interactive
+                            question-and-answer challenges within a
+                            procedurally generated dungeon environment.
+                        </p>
+
+
+                        <!-- REDACTED INFO -->
+                        <div class="space-y-3 mb-8">
+
+                            <p class="font-mono text-xs text-muted">
+                                PROJECT DETAILS:
+                                <span class="redacted">REDACTED / IN DEVELOPMENT</span>
+                            </p>
+
+                            <p class="font-mono text-xs text-muted">
+                                IMPLEMENTATION:
+                                <span class="redacted">PENDING COMPLETION</span>
+                            </p>
+
+                            <p class="font-mono text-xs text-muted">
+                                FULL CASE REPORT:
+                                <span class="redacted">NOT YET AVAILABLE</span>
+                            </p>
+
+                        </div>
+
+
+                        <div class="border-t border-blood/30 pt-5">
+
+                            <p class="font-mono text-xs text-blood mb-2">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                                FILE CURRENTLY IN DEVELOPMENT
+                            </p>
+
+                            <p class="text-s text-muted leading-relaxed">
+                                This project is a capstone proposal and
+                                ongoing development work. Its features
+                                and implementation are not presented as
+                                completed or publicly available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- FOOT -->
+
+    <footer class="border-t border-white/10 px-6 py-10">
+
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-5">
+
+            <p class="font-mono text-[10px] tracking-widest text-muted">
+                CLASSIFIED PROJECT ARCHIVES
+            </p>
+
+            <a href="index.html"
+               class="font-mono text-xs text-blood hover:text-paper transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                RETURN TO MAIN CASE FILE
+            </a>
+
+            <p class="font-mono text-[10px] text-muted">
+                © <span id="year"></span> / ALL RECORDS
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+
+
+
+
+
+    <!-- cheats -->
+
+    <script>
+        // OPENING INTRO
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+
+        // DYNAMITE YEAR
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
