@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tumbokon | Project Archives</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#111111',
+                        charcoal: '#1b1b1b',
+                        paper: '#e9e6df',
+                        muted: '#99958d',
+                        blood: '#922b2b',
+                        faded: '#c9c5bd'
+                    },
+                    fontFamily: {
+                        mono: ['DM Mono', 'monospace'],
+                        serif: ['Libre Baskerville', 'serif'],
+                        typewriter: ['Special Elite', 'cursive'],
+                        sans: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background: #111111;
+            color: #e9e6df;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        ::selection {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* GRAIN OF RICE */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: .035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+        }
+
+        /* BACKGROUND */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* JACK OF CARDS */
+        .evidence-card {
+            background: rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.1);
+            transition: all .3s ease;
+        }
+
+        .evidence-card:hover {
+            border-color: rgba(146,43,43,.7);
+            transform: translateY(-4px);
+        }
+
+        /* BUTTON */
+        .noir-button {
+            border: 1px solid #922b2b;
+            color: #e9e6df;
+            transition: all .3s ease;
+        }
+
+        .noir-button:hover {
+            background: #922b2b;
+            color: white;
+        }
+
+        /* DISTRICT 12  */
+        .red-line {
+            height: 1px;
+            background: linear-gradient(to right, #922b2b, transparent);
+        }
+
+        /* HIDING ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* LOCKED */
+        .locked-panel {
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.025) 0px,
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px,
+                    transparent 12px
+                ),
+                #111111;
+            border: 1px solid rgba(146,43,43,.45);
+        }
+
+        .redacted {
+            background: #922b2b;
+            color: transparent;
+            user-select: none;
+            padding: 0 5px;
+        }
+
+        /* NAVIGATION */
+        .nav-link {
+            transition: color .3s ease;
+        }
+
+        .nav-link:hover {
+            color: #922b2b;
+        }
+
+        /* MOBILE */
+        @media (max-width: 640px) {
+            .project-section {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+
+
+
+        /* Hide scrollbar */
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+
+
+    </style>
+</head>
+
+
+<body class="min-h-screen">
+
+
+
+    <!-- MAIN NAVIGATION -->
+
+    <header class="sticky top-0 z-40 bg-ink/95 backdrop-blur-md border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex justify-between items-center gap-3">
+
+            <!-- LOGO -->
+            <a href="index.html"
+            class="font-mono text-xs sm:text-s tracking-widest text-paper whitespace-nowrap">
+
+                <span class="text-blood">///</span> CASE ARCHIVES
+
+            </a>
+
+            <!-- MAIN LINKS -->
+            <nav class="flex items-center gap-3 sm:gap-8 font-mono text-[9px] sm:text-xs uppercase tracking-widest text-muted">
+
+                <a href="index.html" class="nav-link hover:text-paper transition">
+                    Home
+                </a>
+
+                <a href="#archive" class="nav-link hover:text-paper transition">
+                    Projects
+                </a>
+
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+
+
+
+
+    <!-- PROJECT QUICK NAVIGATION -->
+
+    <nav class="sticky top-[52px] sm:top-[60px] z-30 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap scrollbar-hide">
+
+            <span class="font-mono text-[11px] text-blood tracking-widest shrink-0">
+                CASE INDEX //
+            </span>
+
+            <a href="#visiotrack"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-muted hover:text-paper transition shrink-0">
+                001 / VISIOTRACK
+            </a>
+
+            <a href="#setsunai"
+            class="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-muted hover:text-paper transition shrink-0">
+                002 / SETSUNAI
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="grid-bg px-6 py-20 sm:py-24 border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto">
+
+            <p class="font-mono text-xs tracking-[.3em] text-blood mb-5">
+                CLASSIFIED DATABASE / PERSONNEL PORTFOLIO
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+                The Project<br>
+                <span class="text-muted">Archives.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+                A collection of selected development records, academic
+                projects, and technical work. Each file documents a
+                project overview, its technologies, and its intended
+                functionality.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-6 font-mono text-[11px] sm:text-xs text-muted">
+
+                <span>
+                    <i class="fa-solid fa-folder-open text-blood mr-2"></i>
+                    02 ACADEMIC PROJECTS
+                </span>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- PROJECT ARCHIVE -->
+
+    <main id="archive" class="max-w-7xl mx-auto px-6">
+
+
+
+        <!-- PROJECT 001: VISIOTRACK -->
+
+        <section id="visiotrack" class="project-section py-20 border-b border-white/10">
+
+            <div class="reveal mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                        CASE FILE / 001
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        VISIOTRACK
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3">
+                        SMART ATTENDANCE SYSTEM
+                    </p>
+                </div>
+
+                <span class="font-mono text-xs text-yellow-500">
+                    <i class="fa-solid fa-code mr-2"></i>
+                    ACADEMIC PROJECT
+                </span>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+
+                <!-- VISUAL / PROJECT SCREENSHOTS -->
+                <div class="reveal">
+
+                    <div class="flex flex-col gap-6">
+
+                        <!-- IMAGE 1 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/visiotrack-1.png"
+                                    alt="VISIOTRACK smart attendance system dashboard"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 001-A</span>
+                                <span>MAIN DASHBOARD</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- IMAGE 2 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/visiotrack-2.png"
+                                    alt="VISIOTRACK attendance records interface"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 001-B</span>
+                                <span>ATTENDANCE PAGE</span>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="font-mono text-[12px] text-muted/60 mt-4 tracking-widest">
+                        EVIDENCE PHOTOGRAPHS // VISIOTRACK
+                    </p>
+
+                </div>
+
+
+                <!-- DETAILS -->
+                <div class="reveal space-y-7">
+
+
+                    <!-- THE PROBLEM -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            The Problem
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Recording attendance manually can require repeated
+                            checking and organizing of student records. VISIOTRACK
+                            was developed as an academic project to explore how
+                            scanned student IDs and visual detection can support
+                            an attendance-recording process.
+                        </p>
+                    </div>
+
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Project Overview
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            VISIOTRACK is a Python-based smart attendance system.
+                            It reads student ID information from a scanned ID and
+                            uses face or hand detection as an attendance
+                            confirmation method. Attendance information and
+                            related system records are stored in an Excel
+                            workbook.
+                        </p>
+                    </div>
+
+
+                    <!-- IMPLEMENTED FEATURES -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Implemented Features
+                        </h3>
+
+                        <ul class="space-y-2 text-sm text-muted">
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Student ID scanning and code reading
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Face detection for attendance confirmation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Hand detection as an alternative confirmation method
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Student and attendance record management
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Dashboard, attendance records, and system logs
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- SYSTEM ARCHITECTURE & TECHNOLOGY STACK -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            System Architecture & Tech Stack
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            The application is built with Python. OpenCV and
+                            MediaPipe support visual detection, while PySide6
+                            provides the desktop interface. Student, attendance,
+                            and system log information are stored in an Excel
+                            workbook. MQTT is included for message-based
+                            communication.
+                        </p>
+
+                        <div class="space-y-3 text-sm text-muted">
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">APPLICATION</span>
+                                <p>Python · PySide6 — Application logic and desktop user interface</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">VISUAL PROCESSING</span>
+                                <p>OpenCV · MediaPipe — Image processing and face or hand detection</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">ID SCANNING</span>
+                                <p>pyzbar — Reading supported barcode and QR code data from student IDs</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">DATA STORAGE</span>
+                                <p>Excel · openpyxl — Managing student, attendance, and system log records</p>
+                            </div>
+
+                            <div>
+                                <span class="text-paper font-mono text-xs">MESSAGING</span>
+                                <p>MQTT · paho-mqtt — Message-based communication</p>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Python</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">OpenCV</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">MediaPipe</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">PySide6</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">MQTT</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Excel</span>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVELOPMENT FOCUS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Development Focus
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Explored the integration of desktop application
+                            development, ID code scanning, visual detection,
+                            attendance data management, and message-based
+                            communication in one system.
+                        </p>
+
+                    </div>
+
+
+                    <!-- DETECTION LOGIC -->
+                    <div class="border-l-2 border-white/20 pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Detection Logic
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            The system uses a scanned student ID to obtain
+                            student information. Face detection is prioritized
+                            as the attendance confirmation method, with hand
+                            detection available as a fallback. These detection
+                            methods support attendance confirmation; they are
+                            not presented as facial identity recognition or
+                            identity matching.
+                        </p>
+
+                    </div>
+
+
+                    <!-- TESTING & RESULTS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Testing & Results
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Development checks included reading student ID
+                            code data and verifying the attendance workflow
+                            with the available face and hand detection modes.
+                            The application also includes Excel-based sheets
+                            for student information, attendance records, and
+                            system logs. No quantitative performance results
+                            are claimed.
+                        </p>
+
+                    </div>
+
+
+                    <p class="font-mono text-[11px] text-muted">
+                        DEVELOPMENT TYPE: ACADEMIC / SMART ATTENDANCE PROJECT
+                    </p>
+
+
+                    <!-- SOURCE CODE BUTTON -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+
+                        <a href="https://github.com/DAT-scholar/VISIOTRACK"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="noir-button inline-flex items-center gap-3 px-5 py-3 font-mono text-xs tracking-widest uppercase">
+                            <i class="fa-brands fa-github text-base"></i>
+                            View GitHub Repository
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+
+                        <!-- DEVELOPER GUIDE BUTTON -->
+                        <button
+                            onclick="openGuide()"
+                            class="noir-button inline-flex items-center gap-3 px-5 py-3 font-mono text-xs tracking-widest uppercase">
+                            <i class="fa-solid fa-file-pdf text-base"></i>
+                            View Developer Guide
+                        </button>
+
+                    </div>
+
+                    <p class="font-mono text-[10px] text-muted mt-3">
+                        SOURCE CODE / TECHNICAL DOCUMENTATION
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- DEVELOPER GUIDE MODAL -->
+                <div id="guide-modal"
+                    class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/90 p-4">
+
+                    <div class="w-full max-w-5xl h-[90vh] bg-[#111] border border-white/20 flex flex-col">
+
+                        <!-- MODAL HEADER -->
+                        <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+
+                            <div>
+                                <p class="font-mono text-[10px] text-blood tracking-[.3em]">
+                                    DOCUMENT ARCHIVE / 001
+                                </p>
+
+                                <h2 class="font-serif text-lg text-paper mt-1">
+                                    VISIOTRACK Developer Guide
+                                </h2>
+                            </div>
+
+                            <button onclick="closeGuide()"
+                                    class="text-muted hover:text-white text-xl px-3">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- PDF VIEWER -->
+                        <div class="flex-1 bg-black">
+                            <iframe
+                                id="guide-frame"
+                                src="assets/documents/VISIOTRACK%20Developer%20Guide.pdf"
+                                class="w-full h-full"
+                                title="VISIOTRACK Developer Guide">
+                            </iframe>
+                        </div>
+
+                        <!-- MODAL FOOTER -->
+                        <div class="flex justify-between items-center px-5 py-3 border-t border-white/10">
+
+                            <p class="font-mono text-[10px] text-muted">
+                                CLASSIFIED DOCUMENT / VISIOTRACK
+                            </p>
+
+                            <a href="assets/documents/VISIOTRACK%20Developer%20Guide.pdf"
+                            target="_blank"
+                            class="font-mono text-xs text-paper hover:text-blood">
+                                OPEN PDF <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </section>
+
+
+
+        <!-- PROJECT 002: SETSUNAI CAFE -->
+
+        <section id="setsunai" class="project-section py-20 border-b border-white/10">
+
+            <div class="reveal mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+                <div>
+                    <p class="font-mono text-xs text-blood tracking-[.3em] mb-3">
+                        CASE FILE / 002
+                    </p>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl">
+                        Setsunai Cafe
+                    </h2>
+
+                    <p class="font-mono text-xs text-muted mt-3">
+                        A COZY, MELANCHOLIC CAFE EXPERIENCE
+                    </p>
+                </div>
+
+                <span class="font-mono text-xs text-yellow-500">
+                    <i class="fa-solid fa-code mr-2"></i>
+                    ACADEMIC FRONTEND PROJECT
+                </span>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+
+                <!-- VISUAL / PROJECT SCREENSHOTS -->
+                <div class="reveal">
+
+                    <div class="flex flex-col gap-6">
+
+                        <!-- IMAGE 1 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/setsunai-cafe-1.png"
+                                    alt="Setsunai Cafe Homepage"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 002-A</span>
+                                <span>HOMEPAGE</span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- IMAGE 2 -->
+                        <figure>
+                            <div class="bg-black border border-white/10 overflow-hidden">
+                                <img src="assets/images/setsunai-cafe-2.png"
+                                    alt="Setsunai Cafe Menu Page"
+                                    class="w-full aspect-video object-cover">
+                            </div>
+
+                            <figcaption class="flex justify-between mt-3 font-mono text-[10px] text-muted">
+                                <span>EXHIBIT 002-B</span>
+                                <span>PRODUCT MENU</span>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="font-mono text-[12px] text-muted/60 mt-4 tracking-widest">
+                        EVIDENCE PHOTOGRAPHS // SETSUNAI CAFE
+                    </p>
+
+                </div>
+
+
+                <!-- DETAILS -->
+                <div class="reveal space-y-7">
+
+
+                    <!-- THE PROBLEM -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            The Problem
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Online shop interfaces need to present products in a
+                            clear and engaging way so visitors can easily browse
+                            available items. Setsunai Cafe was developed to explore
+                            how frontend technologies can create a visually cohesive
+                            cafe-themed shopping experience with organized pages
+                            and interactive visual elements.
+                        </p>
+                    </div>
+
+
+                    <!-- PROJECT OVERVIEW -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Project Overview
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Setsunai Cafe is an independently developed,
+                            frontend-only online shop website. It features
+                            navigation between multiple pages, a cafe menu,
+                            a checkout interface, responsive layouts, animations,
+                            and a contact page. The project focuses on website
+                            presentation and user interface development rather
+                            than complete e-commerce operations.
+                        </p>
+                    </div>
+
+
+                    <!-- IMPLEMENTED FEATURES -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Implemented Features
+                        </h3>
+
+                        <ul class="space-y-2 text-sm text-muted">
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Multi-page website navigation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Cafe menu and product presentation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Checkout page interface
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Responsive layouts for different screen sizes
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                JavaScript-based visual interactions and animations
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check text-blood mr-2"></i>
+                                Contact page and contact-related interface
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- SYSTEM STRUCTURE & TECHNOLOGY JUSTIFICATION -->
+                    <div>
+                        <h3 class="font-typewriter text-xl mb-3">
+                            Architecture & Technology Stack
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            Setsunai Cafe follows a frontend-only, multi-page
+                            architecture. Its separate HTML pages organize the
+                            homepage, about page, menu, checkout, and contact
+                            information. Shared styling maintains a consistent
+                            appearance across the website, while JavaScript
+                            supports visual interactions and animations.
+                            This structure was suitable for the project's goal
+                            of developing an interactive website interface
+                            without implementing a backend system or database.
+                        </p>
+
+                        <div class="space-y-3 text-sm text-muted">
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    STRUCTURE
+                                </span>
+                                <p>
+                                    HTML — Organizes website pages and their content.
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    STYLING & RESPONSIVENESS
+                                </span>
+                                <p>
+                                    Tailwind CSS and DaisyUI — Support page layouts,
+                                    responsive styling, and interface components.
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    VISUAL INTERACTIONS
+                                </span>
+                                <p>
+                                    JavaScript — Supports appearance-related
+                                    interactions and animations.
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="font-mono text-xs text-paper">
+                                    DEVELOPMENT TOOLS
+                                </span>
+                                <p>
+                                    Node.js and npm — Manage frontend development
+                                    tools and project dependencies.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">HTML</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Tailwind CSS</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">DaisyUI</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">JavaScript</span>
+                            <span class="font-mono text-xs border border-white/10 px-3 py-2">Node.js</span>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVELOPMENT FOCUS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Development Focus
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Focused on building a cohesive multi-page website,
+                            organizing cafe menu content, creating responsive
+                            layouts, and implementing visual interactions.
+                            The project provided practical experience in
+                            frontend development and interface design.
+                        </p>
+
+                    </div>
+
+
+                    <!-- DESIGN DIRECTION -->
+                    <div class="border-l-2 border-white/20 pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Design Direction
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Inspired by the cozy, nostalgic, and melancholic
+                            atmosphere often found in Studio Ghibli films.
+                            The website's visual direction was developed around
+                            a calm cafe aesthetic, using atmospheric references
+                            to establish its overall mood and presentation.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MY CONTRIBUTIONS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            My Contributions
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Independently developed the website's frontend,
+                            including its HTML page structure, styling,
+                            responsive layouts, and JavaScript-based visual
+                            interactions. Also implemented the navigation,
+                            menu, checkout interface, contact page, animations,
+                            and overall cozy, melancholic cafe aesthetic.
+                        </p>
+
+                    </div>
+
+
+                    <!-- TESTING & RESULTS -->
+                    <div class="border-l-2 border-blood pl-5">
+
+                        <h3 class="font-typewriter text-lg mb-2">
+                            Testing & Results
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Development checks covered navigation between pages,
+                            menu presentation, the checkout interface, contact
+                            features, responsive layouts, and visual animations.
+                            These checks helped verify that the implemented
+                            frontend features worked as intended.
+                        </p>
+
+                        <p class="text-sm text-muted leading-relaxed mt-3">
+                            Testing focused on the website interface and its
+                            client-side behavior. Actual order processing,
+                            payment handling, and database operations are
+                            outside the project's scope.
+                        </p>
+
+                    </div>
+
+
+                    <p class="font-mono text-[11px] text-muted">
+                        DEVELOPMENT TYPE: INDEPENDENT / ACADEMIC FRONTEND PROJECT
+                    </p>
+
+
+                    <!-- SOURCE CODE BUTTON -->
+                    <div class="pt-2">
+                        <a href="https://github.com/DAT-scholar/setsunai-cafe"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="noir-button inline-flex items-center gap-3 px-5 py-3 font-mono text-xs tracking-widest uppercase">
+                            <i class="fa-brands fa-github text-base"></i>
+                            View GitHub Repository
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <p class="font-mono text-[10px] text-muted mt-3">
+                            SOURCE CODE / GITHUB
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+
+    </main>
+
+
+
+    <!-- FOOT -->
+
+    <footer class="border-t border-white/10 px-6 py-10">
+
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-5">
+
+            <p class="font-mono text-[10px] tracking-widest text-muted">
+                CLASSIFIED PROJECT ARCHIVES
+            </p>
+
+            <a href="index.html"
+               class="font-mono text-xs text-blood hover:text-paper transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                RETURN TO MAIN CASE FILE
+            </a>
+
+            <p class="font-mono text-[10px] text-muted">
+                © <span id="year"></span> / ALL RECORDS
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- cheats -->
+
+
+    <script>
+        // OPENING INTRO
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+
+        // FOOTER YEAR
+        const yearElement = document.getElementById('year');
+
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+
+        // OPEN DEVELOPER GUIDE
+        function openGuide() {
+            const modal = document.getElementById('guide-modal');
+
+            if (!modal) {
+                console.error('Developer Guide modal not found.');
+                return;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.body.style.overflow = 'hidden';
+        }
+
+
+        // CLOSE DEVELOPER GUIDE
+        function closeGuide() {
+            const modal = document.getElementById('guide-modal');
+
+            if (!modal) return;
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            document.body.style.overflow = '';
+        }
+
+
+        // CLOSE WHEN CLICKING OUTSIDE THE MODAL
+        const guideModal = document.getElementById('guide-modal');
+
+        if (guideModal) {
+            guideModal.addEventListener('click', function(event) {
+                if (event.target === guideModal) {
+                    closeGuide();
+                }
+            });
+        }
+
+
+        // CLOSE USING ESCAPE KEY
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeGuide();
+            }
+        });
+
+    </script>
+
+
+</body>
+</html>
